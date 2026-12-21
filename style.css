@@ -286,21 +286,17 @@ footer {
     object-fit: cover;
     border-radius: 50%;
     border: 4px solid #ff3030;
-
     animation: float 3s ease-in-out infinite;
     box-shadow: 0 0 25px #ff3030;
 }
 
-/* Floating Animation */
 @keyframes float {
     0% {
         transform: translateY(0px);
     }
-
     50% {
         transform: translateY(-20px);
     }
-
     100% {
         transform: translateY(0px);
     }
