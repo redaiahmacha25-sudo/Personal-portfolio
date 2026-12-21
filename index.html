@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redaiah | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* Navigation */
+header {
+    background: #181818;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ff3030;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ff3030;
+}
+
+.menu {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Common sections */
+section {
+    padding: 80px 10%;
+    min-height: 60vh;
+}
+
+h2 {
+    color: #ff3030;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+/* Home */
+.home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.home span {
+    color: #ff3030;
+}
+
+.home p {
+    color: #ccc;
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff3030;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #c90000;
+}
+
+/* About */
+.about {
+    text-align: center;
+    background: #181818;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* Education */
+.education {
+    text-align: center;
+}
+
+.edu-box {
+    background: #202020;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 650px;
+    border-left: 4px solid #ff3030;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edu-box h3,
+.edu-box p {
+    margin: 0;
+}
+@media (max-width: 768px) {
+    .edu-box:first-of-type p:first-of-type {
+        white-space: normal;
+        font-size: 15px;
+    }
+}
+
+/* Skills */
+.skills {
+    background: #181818;
+}
+
+.skill-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.skill {
+    background: #252525;
+    padding: 20px 30px;
+    border-radius: 8px;
+    border: 1px solid #ff3030;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: #ff3030;
+    transform: translateY(-5px);
+}
+
+/* Projects */
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project {
+    background: #202020;
+    padding: 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+}
+
+.project h3 {
+    color: #ff3030;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Contact */
+.contact {
+    background: #181818;
+    text-align: center;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #292929;
+    color: white;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#message {
+    margin-top: 15px;
+    color: #ff5555;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #101010;
+    color: #aaa;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 15px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 10px 0;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .project-list {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="logo">REDAIAH</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Home -->
+<section class="home" id="home">
+    <h1>Hello, I'm <span>Redaiah</span></h1>
+    <p>CSE Student | Aspiring Software Developer</p>
+    <a href="#about" class="btn">Explore My Portfolio</a>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+        I am a Computer Science and Engineering student
+        passionate about programming, technology and
+        software development. I enjoy learning new
+        technologies and developing creative projects.
+        My goal is to improve my technical knowledge
+        and become a skilled software developer.
+    </p>
+</section>
+
+<!-- Education -->
+<section class="education" id="education">
+    <h2>Education</h2>
+
+    <div class="edu-box">
+        <h3>B.Tech - Computer Science and Engineering</h3>
+
+        <p>College and year: Jawaharlal Nehru Technological University Ananthapur and 2024-2028</p>
+
+        <p>Currently Pursuing : 3 year</p>
+
+        <p>Academic Year: 2026-2027</p>
+    </div>
+
+    <div class="edu-box">
+        <h3>Intermediate</h3>
+        <p>College and year: Narayana junior college and 2022-2024</p>
+    </div>
+
+    <div class="edu-box">
+        <h3>SSC</h3>
+        <p>School and year: Sri Rajeev High School and 2022</p>
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skill-list">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">React</div>
+        <div class="skill">Node.js</div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="projects" id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-list">
+
+        <div class="project">
+            <h3>Coffee Shop Dashboard</h3>
+            <p>
+                A web application developed using
+                React, Node.js and MySQL to manage
+                coffee shop orders and menu details.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>AgriConnect</h3>
+            <p>
+                An agriculture-based application
+                designed to connect farmers with
+                useful digital services.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Unity Endless Runner</h3>
+            <p>
+                A 3D endless runner game featuring
+                player movement, obstacles and
+                coin collection.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="name"
+        placeholder="Enter Your Name" required>
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email" required>
+
+        <textarea id="msg"
+        placeholder="Enter Your Message" required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Redaiah | Personal Portfolio Website</p>
+</footer>
+
+<script>
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navbar")
+    .classList.toggle("active");
+}
+
+// Close menu after clicking a link
+document.querySelectorAll("#navbar a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar")
+        .classList.remove("active");
+    });
+});
+
+// Contact form interaction
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("message").innerText =
+    "Thank you, " + name + "! Your message is ready.";
+
+    document.querySelector("form").reset();
+}
+
+</script>
+
+</body>
+</html>
