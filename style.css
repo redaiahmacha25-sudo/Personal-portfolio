@@ -1,0 +1,307 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* Navigation */
+header {
+    background: #181818;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ff3030;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #ff3030;
+}
+
+.menu {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Common sections */
+section {
+    padding: 80px 10%;
+    min-height: 60vh;
+}
+
+h2 {
+    color: #ff3030;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 32px;
+}
+
+/* Home */
+.home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.home h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.home span {
+    color: #ff3030;
+}
+
+.home p {
+    color: #ccc;
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff3030;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #c90000;
+}
+
+/* About */
+.about {
+    text-align: center;
+    background: #181818;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+/* Education */
+.education {
+    text-align: center;
+}
+
+.edu-box {
+    background: #202020;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 650px;
+    border-left: 4px solid #ff3030;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edu-box h3,
+.edu-box p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .edu-box:first-of-type p:first-of-type {
+        white-space: normal;
+        font-size: 15px;
+    }
+}
+
+/* Skills */
+.skills {
+    background: #181818;
+}
+
+.skill-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.skill {
+    background: #252525;
+    padding: 20px 30px;
+    border-radius: 8px;
+    border: 1px solid #ff3030;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: #ff3030;
+    transform: translateY(-5px);
+}
+
+/* Projects */
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project {
+    background: #202020;
+    padding: 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+}
+
+.project h3 {
+    color: #ff3030;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Contact */
+.contact {
+    background: #181818;
+    text-align: center;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #292929;
+    color: white;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#message {
+    margin-top: 15px;
+    color: #ff5555;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #101010;
+    color: #aaa;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 15px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 10px 0;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .project-list {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+}
+
+/* Profile Photo */
+.profile {
+    text-align: center;
+    background: #181818;
+}
+
+.profile img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ff3030;
+
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 0 25px #ff3030;
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
